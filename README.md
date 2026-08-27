@@ -47,6 +47,22 @@ El SL solo se mueve a favor de la posición: nunca se aleja del precio ni se afl
 
 ## 2. Instalación
 
+### Opción A (recomendada, un solo archivo)
+
+Si al compilar ves muchos errores tipo `'settings' - unexpected token, probably type is missing?`
+es porque faltan los `.mqh` en `MQL5/Include/GoldRangeBreakout/`. Para evitarlo usa la versión
+autocontenida, que ya lleva todos los módulos dentro:
+
+1. **Archivo → Abrir carpeta de datos** en MetaTrader 5.
+2. Copia `MQL5/Experts/GoldRangeBreakout/GoldRangeBreakout_SingleFile.mq5` a
+   `MQL5/Experts/GoldRangeBreakout/` del terminal (no necesita includes propios).
+3. Ábrelo en MetaEditor y pulsa **Compilar** (F7): 0 errores, 0 warnings.
+4. Refresca el Navegador y arrastra el EA a un gráfico de **XAUUSD** M15, con **Algo Trading** activo.
+
+Es el mismo código que la versión modular; solo cambia el empaquetado.
+
+### Opción B (versión modular)
+
 1. En MetaTrader 5: **Archivo → Abrir carpeta de datos**.
 2. Copia el contenido de este repositorio dentro de la carpeta `MQL5` del terminal:
    - `MQL5/Experts/GoldRangeBreakout/GoldRangeBreakout.mq5` → `MQL5/Experts/GoldRangeBreakout/`
@@ -60,7 +76,9 @@ Estructura del repositorio:
 
 ```
 MQL5/
-├── Experts/GoldRangeBreakout/GoldRangeBreakout.mq5   Punto de entrada (OnInit/OnTick)
+├── Experts/GoldRangeBreakout/
+│   ├── GoldRangeBreakout.mq5             Punto de entrada (OnInit/OnTick), usa los includes
+│   └── GoldRangeBreakout_SingleFile.mq5  Misma lógica en un único archivo (sin includes)
 └── Include/GoldRangeBreakout/
     ├── Config.mqh           Enums, structs de configuración y helpers del símbolo
     ├── RangeDetector.mqh    Medición y validación del rango
